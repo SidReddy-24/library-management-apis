@@ -1,4 +1,8 @@
 const User = require('../models/User');
+const bcrypt=require('bcrypt');
+const jwt = require('jsonwebtoken');
+const authMiddleware=require('../middleware/authMiddleware');
+
 
 getAllUsers = async (request, response) => {
     try {
@@ -113,4 +117,13 @@ loginUser = async (request, response) => {
     }
 };
 
-module.exports = { getAllUsers, getUserById, createUser, updateUser, deleteUser, loginUser };
+profile = (request, response) => {
+    try {
+        const user = request.user;
+        response.status(200).json({ message: "User Profile", data: user });
+    } catch (error) {
+        response.status(500).json({ message: error.message });
+    }
+};
+
+module.exports = { getAllUsers, getUserById, createUser, updateUser, deleteUser, loginUser, profile };
